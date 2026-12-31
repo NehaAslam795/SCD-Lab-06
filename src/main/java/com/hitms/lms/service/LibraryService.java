@@ -20,7 +20,7 @@ public class LibraryService {
         System.out.println("Book added: " + title);
     }
 
-    // Issues a book if it is available.
+    // Issues one copy of the given book if it is available.
     public void issueBook(String title) {
         if (availableBooks.remove(title)) {
             issuedBooks.add(title);
