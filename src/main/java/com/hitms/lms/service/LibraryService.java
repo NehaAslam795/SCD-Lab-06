@@ -20,7 +20,8 @@ public class LibraryService {
         System.out.println("Book added: " + title);
     }
 
-    // Issues a book only when the requested title is available.
+    // Issues the requested book only if it is available.
+    // Moves the book from availableBooks to issuedBooks.
     public void issueBook(String title) {
         if (availableBooks.remove(title)) {
             issuedBooks.add(title);
