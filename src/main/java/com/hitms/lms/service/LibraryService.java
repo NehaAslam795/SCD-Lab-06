@@ -20,7 +20,8 @@ public class LibraryService {
         System.out.println("Book added: " + title);
     }
 
-    // Issues a book if it is available.
+    // Issues the requested book only if it is available.
+    // Moves the book from availableBooks to issuedBooks.
     public void issueBook(String title) {
         if (availableBooks.remove(title)) {
             issuedBooks.add(title);
@@ -45,13 +46,13 @@ public class LibraryService {
         System.out.println("Available Books: " + availableBooks);
     }
 
-   /**
- * Finds a member by their ID.
- *
- * @param memberId the ID of the member to find
- * @param memberIds the list of existing member IDs
- * @return true if the member ID exists, otherwise false
- */
+    /**
+     * Finds a member by their ID.
+     *
+     * @param memberId the ID of the member to find
+     * @param memberIds the list of existing member IDs
+     * @return true if the member ID exists, otherwise false
+     */
     public boolean findMemberById(String memberId, List<String> memberIds) {
         if (memberIds == null || memberId == null) {
             return false;
@@ -61,8 +62,7 @@ public class LibraryService {
     }
 
     // Returns the total number of available books.
-public int getAvailableBookCount() {
-    return availableBooks.size();
-}
-
+    public int getAvailableBookCount() {
+        return availableBooks.size();
+    }
 }
